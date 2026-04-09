@@ -74,6 +74,31 @@
             font-weight: 600;
         }
 
+        /* 语音开关 */
+        .voice-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 1.5em;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            z-index: 100;
+        }
+
+        .voice-toggle:hover {
+            transform: scale(1.1);
+        }
+
+        .voice-toggle.off {
+            opacity: 0.5;
+        }
+
         /* 输入区域 */
         .input-area {
             display: flex;
@@ -227,6 +252,9 @@
     </style>
 </head>
 <body>
+    <!-- 语音开关按钮 -->
+    <button id="voiceToggle" class="voice-toggle" title="点击开启/关闭语音">🔊</button>
+
     <div class="game-container">
         <div class="emoji-title">🎮</div>
         <h1>猜数字游戏</h1>
@@ -258,6 +286,8 @@
         let secretNumber;
         let attempts = 0;
         let guessHistory = [];
+        let voiceEnabled = true;
+        let speechSynth = window.speechSynthesis;
 
         // --- DOM 元素获取 ---
         const guessInput = document.getElementById('guessInput');
@@ -268,6 +298,42 @@
         const attemptCount = document.getElementById('attemptCount');
         const historySection = document.getElementById('historySection');
         const historyList = document.getElementById('historyList');
+        const voiceToggle = document.getElementById('voiceToggle');
+
+        // --- 语音功能 ---
+        
+        // 播放语音
+        function speak(text, lang = 'zh-CN') {
+            if (!voiceEnabled) return;
+            
+            // 先停止之前的语音
+            speechSynth.cancel();
+            
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = lang;
+            utterance.rate = 0.9;  // 稍微放慢一点
+            utterance.pitch = 1;
+            
+            // 尝试找中文语音
+            const voices = speechSynth.getVoices();
+            const chineseVoice = voices.find(v => v.lang.includes('zh'));
+            if (chineseVoice) {
+                utterance.voice = chineseVoice;
+            }
+            
+            speechSynth.speak(utterance);
+        }
+
+        // 语音开关
+        voiceToggle.addEventListener('click', () => {
+            voiceEnabled = !voiceEnabled;
+            voiceToggle.textContent = voiceEnabled ? '🔊' : '🔇';
+            voiceToggle.classList.toggle('off', !voiceEnabled);
+            
+            if (voiceEnabled) {
+                speak('语音已开启');
+            }
+        });
 
         // --- 核心函数 ---
 
@@ -292,6 +358,9 @@
             historyList.innerHTML = "";
             
             guessInput.focus();
+            
+            // 语音提示
+            speak('游戏开始！我想了一个一，到一百之间的数字，请你猜一猜。');
             
             console.log("🎮 新游戏开始！答案：" + secretNumber);
         }
@@ -318,6 +387,7 @@
                 statusMessage.textContent = "⚠️ 请输入 1-100 之间的有效数字";
                 statusMessage.className = "status error shake";
                 setTimeout(() => statusMessage.classList.remove("shake"), 400);
+                speak('请输入一 到一百之间的有效数字');
                 guessInput.value = '';
                 guessInput.focus();
                 return;
@@ -336,6 +406,16 @@
                 
                 guessHistory.push({ number: userGuess, result: "✓" });
                 updateHistory();
+                
+                // 语音庆祝
+                if (attempts <= 3) {
+                    speak('太厉害了！你就是数字大师！');
+                } else if (attempts <= 6) {
+                    speak('恭喜你猜对了！非常棒！');
+                } else {
+                    speak('恭喜你猜对了！继续加油！');
+                }
+                
                 endGame(true);
                 
             } else if (userGuess < secretNumber) {
@@ -348,6 +428,9 @@
                 guessHistory.push({ number: userGuess, result: "太低" });
                 updateHistory();
                 
+                // 语音提示
+                speak('太小了，请猜一个更大的数字');
+                
             } else {
                 // 太高了
                 messageDisplay.textContent = "📈 太高了！请尝试更小的数字";
@@ -357,6 +440,9 @@
                 
                 guessHistory.push({ number: userGuess, result: "太高" });
                 updateHistory();
+                
+                // 语音提示
+                speak('太大了，请猜一个更小的数字');
             }
 
             // 清空输入框，准备下一次输入
@@ -386,7 +472,13 @@
         });
 
         // 重置按钮点击事件
-        resetButton.addEventListener('click', initializeGame);
+        resetButton.addEventListener('click', () => {
+            speak('好的，重新开始！');
+            setTimeout(initializeGame, 500);
+        });
+
+        // 预加载语音
+        window.speechSynthesis.getVoices();
 
 
         // --- 启动游戏 ---
