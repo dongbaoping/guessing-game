@@ -23,7 +23,7 @@
 
         .game-container {
             background-color: #ffffff;
-            padding: 35px 25px;
+            padding: 30px 20px;
             border-radius: 20px;
             box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
             width: 100%;
@@ -39,24 +39,24 @@
         h1 {
             color: #667eea;
             margin: 0 0 15px 0;
-            font-size: 1.8em;
+            font-size: 1.6em;
         }
 
         .subtitle {
             color: #888;
-            font-size: 0.95em;
-            margin-bottom: 25px;
+            font-size: 0.9em;
+            margin-bottom: 20px;
         }
 
         .game-info {
             background: #f8f9fa;
             border-radius: 12px;
-            padding: 15px;
-            margin-bottom: 20px;
+            padding: 12px;
+            margin-bottom: 15px;
         }
 
         .attempts {
-            font-size: 1.1em;
+            font-size: 1em;
             color: #555;
             margin: 0;
         }
@@ -64,14 +64,45 @@
         .attempts span {
             color: #667eea;
             font-weight: bold;
-            font-size: 1.3em;
+            font-size: 1.2em;
         }
 
-        #message {
-            font-size: 1.2em;
-            margin: 20px 0;
-            min-height: 30px;
-            font-weight: 600;
+        /* 角色选择 */
+        .character-select {
+            margin-bottom: 15px;
+        }
+
+        .character-select h3 {
+            font-size: 0.85em;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .character-list {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .character-btn {
+            padding: 8px 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 20px;
+            background: white;
+            cursor: pointer;
+            font-size: 0.85em;
+            transition: all 0.3s;
+        }
+
+        .character-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .character-btn.active {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
         }
 
         /* 语音开关 */
@@ -82,9 +113,9 @@
             background: white;
             border: none;
             border-radius: 50%;
-            width: 50px;
-            height: 50px;
-            font-size: 1.5em;
+            width: 45px;
+            height: 45px;
+            font-size: 1.3em;
             cursor: pointer;
             box-shadow: 0 4px 15px rgba(0,0,0,0.2);
             transition: all 0.3s;
@@ -103,16 +134,16 @@
         .input-area {
             display: flex;
             flex-direction: column;
-            gap: 12px;
-            margin-bottom: 15px;
+            gap: 10px;
+            margin-bottom: 12px;
         }
 
         #guessInput {
             width: 100%;
-            padding: 18px;
+            padding: 15px;
             border: 3px solid #e0e0e0;
             border-radius: 12px;
-            font-size: 1.4em;
+            font-size: 1.3em;
             text-align: center;
             transition: all 0.3s;
             outline: none;
@@ -125,11 +156,11 @@
 
         .btn {
             width: 100%;
-            padding: 16px;
+            padding: 14px;
             border: none;
             border-radius: 12px;
             cursor: pointer;
-            font-size: 1.1em;
+            font-size: 1em;
             font-weight: 600;
             transition: all 0.3s;
         }
@@ -155,7 +186,7 @@
             background: #f8f9fa;
             color: #666;
             border: 2px solid #e0e0e0;
-            margin-top: 10px;
+            margin-top: 8px;
         }
 
         #resetButton:hover {
@@ -164,12 +195,20 @@
         }
 
         /* 状态消息 */
+        #message {
+            font-size: 1.1em;
+            margin: 15px 0;
+            min-height: 25px;
+            font-weight: 600;
+        }
+
         .status {
             font-weight: bold;
-            min-height: 24px;
-            margin-top: 15px;
-            padding: 12px;
+            min-height: 20px;
+            margin-top: 12px;
+            padding: 10px;
             border-radius: 8px;
+            font-size: 0.95em;
         }
 
         .status.hint-high {
@@ -214,29 +253,29 @@
 
         /* 历史记录 */
         .history {
-            margin-top: 20px;
-            padding-top: 20px;
+            margin-top: 15px;
+            padding-top: 15px;
             border-top: 1px solid #eee;
         }
 
         .history h3 {
             color: #666;
-            font-size: 0.9em;
-            margin-bottom: 10px;
+            font-size: 0.85em;
+            margin-bottom: 8px;
         }
 
         .history-list {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 8px;
+            gap: 6px;
         }
 
         .history-item {
             background: #f0f0f0;
-            padding: 6px 12px;
-            border-radius: 20px;
-            font-size: 0.85em;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.8em;
             color: #555;
         }
 
@@ -249,16 +288,76 @@
             background: #d1ecf1;
             color: #0c5460;
         }
+
+        /* 角色特定样式 */
+        .game-container.robot {
+            font-family: 'Courier New', monospace;
+        }
+
+        .game-container.cat .emoji-title {
+            animation: bounce 0.3s infinite alternate;
+        }
+
+        .game-container.dongbei {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ffa500 100%);
+            color: white;
+        }
+
+        .game-container.dongbei h1,
+        .game-container.dongbei .subtitle,
+        .game-container.dongbei .attempts,
+        .game-container.dongbei .history h3 {
+            color: white;
+        }
+
+        .game-container.dongbei .history-item {
+            background: rgba(255,255,255,0.3);
+            color: white;
+        }
+
+        .game-container.dongbei .character-btn.active {
+            background: white;
+            color: #ff6b6b;
+        }
+
+        .game-container.tv {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .game-container.tv h1,
+        .game-container.tv .subtitle,
+        .game-container.tv .attempts {
+            color: white;
+        }
+
+        .game-container.tv .character-btn.active {
+            background: #11998e;
+            color: white;
+            border-color: white;
+        }
     </style>
 </head>
 <body>
     <!-- 语音开关按钮 -->
     <button id="voiceToggle" class="voice-toggle" title="点击开启/关闭语音">🔊</button>
 
-    <div class="game-container">
-        <div class="emoji-title">🎮</div>
-        <h1>猜数字游戏</h1>
-        <p class="subtitle">我想了一个 1-100 的数字，你能猜出来吗？</p>
+    <div class="game-container" id="gameContainer">
+        <div class="emoji-title" id="emojiTitle">🎮</div>
+        <h1 id="gameTitle">猜数字游戏</h1>
+        <p class="subtitle" id="gameSubtitle">我想了一个 1-100 的数字，你能猜出来吗？</p>
+
+        <!-- 角色选择 -->
+        <div class="character-select">
+            <h3>👇 选择你的对手 👇</h3>
+            <div class="character-list">
+                <button class="character-btn active" data-char="default">🎮 普通</button>
+                <button class="character-btn" data-char="robot">🤖 机器人</button>
+                <button class="character-btn" data-char="cat">🐱 傲娇猫</button>
+                <button class="character-btn" data-char="dongbei">🔥 东北老铁</button>
+                <button class="character-btn" data-char="tv">📺 电视购物</button>
+            </div>
+        </div>
         
         <div class="game-info">
             <p class="attempts">已尝试次数：<span id="attemptCount">0</span></p>
@@ -282,12 +381,87 @@
     </div>
 
     <script>
+        // --- 角色配置 ---
+        const characters = {
+            default: {
+                name: "普通",
+                emoji: "🎮",
+                title: "猜数字游戏",
+                subtitle: "我想了一个 1-100 的数字，你能猜出来吗？",
+                startMsg: "游戏开始！我想了一个一，到一百之间的数字，请你猜一猜。",
+                tooHigh: "太大了，请猜一个更小的数字",
+                tooLow: "太小了，请猜一个更大的数字",
+                win3: "太厉害了！你就是数字大师！",
+                win6: "恭喜你猜对了！非常棒！",
+                winMore: "恭喜你猜对了！继续加油！",
+                reset: "好的，重新开始！",
+                error: "请输入一 到一百之间的有效数字"
+            },
+            robot: {
+                name: "机器人",
+                emoji: "🤖",
+                title: "SYSTEM",
+                subtitle: "【系统】请输入 1-100 之间的数字",
+                startMsg: "系统初始化完成，请进行第一次猜测操作",
+                tooHigh: "错误！当前数值超过目标值，请降低输入",
+                tooLow: "错误！当前数值低于目标值，请提高输入",
+                win3: "警告！人类表现优异，怀疑存在作弊行为",
+                win6: "运算结束，目标数值已确定",
+                winMore: "任务完成，恭喜玩家",
+                reset: "系统重置中，请稍候",
+                error: "警告！检测到非法输入，请重新输入"
+            },
+            cat: {
+                name: "傲娇猫",
+                emoji: "🐱",
+                title: "哼~本喵的游戏",
+                subtitle: "喵~猜对本喵的数字就赏你小鱼干~",
+                startMsg: "哼~游戏开始啦！本喵想了一个数字，限你十次之内猜到！喵~",
+                tooHigh: "太大了啦！笨人类！再猜！",
+                tooLow: "太小了啦！是不是傻？再试试！",
+                win3: "哇！你、你这么聪明的吗！本喵服了！",
+                win6: "嗯...勉强及格吧，再接再厉哦~",
+                winMore: "好吧，你赢了...给本喵撸一下就原谅你~",
+                reset: "喵~再来一局，这次可不许让着我！",
+                error: "笨死了！不是说了1到100吗！"
+            },
+            dongbei: {
+                name: "东北老铁",
+                emoji: "🔥",
+                title: "整活猜数",
+                subtitle: "老铁，整一个？猜对请你喝酒！",
+                startMsg: "哎呀妈呀来啦！老铁整活开始！整一个1到100的数儿，整呗~",
+                tooHigh: "哎呀妈呀整大了！使点劲儿，整小滴！",
+                tooLow: "艾玛整小了！使把劲儿，往大了整！",
+                win3: "哎呀我擦！老铁666啊！3次就整明白了！",
+                win6: "中！老铁挺给力啊！6次整明白了！",
+                winMore: "来了老弟！恭喜恭喜，整明白了！必须整一杯！",
+                reset: "来来来！继续整！这次我整个更刺激的！",
+                error: "哎呀妈呀！你整啥玩意儿呢？1到100会不会？"
+            },
+            tv: {
+                name: "电视购物",
+                emoji: "📺",
+                title: "★限时猜数★",
+                subtitle: "只要99次！猜对数字就是你的！",
+                startMsg: "观众朋友们！今天我们带来的是——猜数字！只要在100次之内猜对，数字就是你的！机不可失！开始！",
+                tooHigh: "高了高了！不要9998，不要998，只要继续猜！",
+                tooLow: "低了低了！朋友们，最新报价，只要继续猜！",
+                win3: "3次！只要3次！这是什么？这是奇迹！这是神迹！",
+                win6: "6次！太棒了！数量有限！先到先得！",
+                winMore: "恭喜恭喜！猜对了！数量有限！预购从速！",
+                reset: "不要走开！精彩继续！新一轮猜数即将开始！",
+                error: "哎呀！参数错误！请重新输入！99,98,97...不是这个！"
+            }
+        };
+
         // --- 游戏变量 ---
         let secretNumber;
         let attempts = 0;
         let guessHistory = [];
         let voiceEnabled = true;
         let speechSynth = window.speechSynthesis;
+        let currentChar = "default";
 
         // --- DOM 元素获取 ---
         const guessInput = document.getElementById('guessInput');
@@ -299,22 +473,23 @@
         const historySection = document.getElementById('historySection');
         const historyList = document.getElementById('historyList');
         const voiceToggle = document.getElementById('voiceToggle');
+        const gameContainer = document.getElementById('gameContainer');
+        const emojiTitle = document.getElementById('emojiTitle');
+        const gameTitle = document.getElementById('gameTitle');
+        const gameSubtitle = document.getElementById('gameSubtitle');
+        const characterBtns = document.querySelectorAll('.character-btn');
 
         // --- 语音功能 ---
-        
-        // 播放语音
         function speak(text, lang = 'zh-CN') {
             if (!voiceEnabled) return;
             
-            // 先停止之前的语音
             speechSynth.cancel();
             
             const utterance = new SpeechSynthesisUtterance(text);
             utterance.lang = lang;
-            utterance.rate = 0.9;  // 稍微放慢一点
-            utterance.pitch = 1;
+            utterance.rate = currentChar === 'dongbei' ? 1.1 : (currentChar === 'robot' ? 0.8 : 0.9);
+            utterance.pitch = currentChar === 'cat' ? 1.2 : (currentChar === 'robot' ? 0.5 : 1);
             
-            // 尝试找中文语音
             const voices = speechSynth.getVoices();
             const chineseVoice = voices.find(v => v.lang.includes('zh'));
             if (chineseVoice) {
@@ -335,18 +510,37 @@
             }
         });
 
+        // 角色选择
+        characterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                characterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                currentChar = btn.dataset.char;
+                const char = characters[currentChar];
+                
+                // 更新界面
+                emojiTitle.textContent = char.emoji;
+                gameTitle.textContent = char.title;
+                gameSubtitle.textContent = char.subtitle;
+                
+                // 更新容器样式
+                gameContainer.className = 'game-container ' + currentChar;
+                
+                speak('你好！我是' + char.name + '！' + char.startMsg);
+            });
+        });
+
         // --- 核心函数 ---
 
-        /**
-         * 初始化游戏
-         */
         function initializeGame() {
             secretNumber = Math.floor(Math.random() * 100) + 1;
             attempts = 0;
             guessHistory = [];
             
-            // 重置界面显示
-            messageDisplay.textContent = "输入数字开始游戏！";
+            const char = characters[currentChar];
+            
+            messageDisplay.textContent = char.subtitle;
             messageDisplay.className = "";
             statusMessage.textContent = "";
             statusMessage.className = "status";
@@ -359,35 +553,29 @@
             
             guessInput.focus();
             
-            // 语音提示
-            speak('游戏开始！我想了一个一，到一百之间的数字，请你猜一猜。');
+            speak(char.startMsg);
             
             console.log("🎮 新游戏开始！答案：" + secretNumber);
         }
 
-        /**
-         * 更新历史记录显示
-         */
         function updateHistory() {
             historySection.style.display = "block";
+            const char = characters[currentChar];
             historyList.innerHTML = guessHistory.map(item => {
-                const className = item.result === "太高" ? "high" : (item.result === "太低" ? "low" : "");
-                return `<span class="history-item ${className}">${item.number}(${item.result})</span>`;
+                const className = item.result === char.tooHigh ? "high" : (item.result === char.tooLow ? "low" : "");
+                return `<span class="history-item ${className}">${item.number}</span>`;
             }).join('');
         }
 
-        /**
-         * 处理用户提交的猜测
-         */
         function checkGuess() {
             const userGuess = parseInt(guessInput.value);
+            const char = characters[currentChar];
 
-            // 验证输入是否有效
             if (isNaN(userGuess) || userGuess < 1 || userGuess > 100) {
                 statusMessage.textContent = "⚠️ 请输入 1-100 之间的有效数字";
                 statusMessage.className = "status error shake";
                 setTimeout(() => statusMessage.classList.remove("shake"), 400);
-                speak('请输入一 到一百之间的有效数字');
+                speak(char.error);
                 guessInput.value = '';
                 guessInput.focus();
                 return;
@@ -396,63 +584,49 @@
             attempts++;
             attemptCount.textContent = attempts;
             
-            // 检查猜测是否正确
             if (userGuess === secretNumber) {
-                // 猜对！
-                messageDisplay.innerHTML = `🎉 恭喜你！答案就是 <strong>${secretNumber}</strong>！`;
+                messageDisplay.innerHTML = `🎉 ${char.name}说：答案就是 <strong>${secretNumber}</strong>！`;
                 messageDisplay.className = "bounce";
-                statusMessage.innerHTML = `✨ 太厉害了！用了 <strong>${attempts}</strong> 次就猜对了！`;
+                
+                let winMsg;
+                if (attempts <= 3) winMsg = char.win3;
+                else if (attempts <= 6) winMsg = char.win6;
+                else winMsg = char.winMore;
+                
+                statusMessage.textContent = "✨ " + winMsg;
                 statusMessage.className = "status win";
                 
                 guessHistory.push({ number: userGuess, result: "✓" });
                 updateHistory();
-                
-                // 语音庆祝
-                if (attempts <= 3) {
-                    speak('太厉害了！你就是数字大师！');
-                } else if (attempts <= 6) {
-                    speak('恭喜你猜对了！非常棒！');
-                } else {
-                    speak('恭喜你猜对了！继续加油！');
-                }
+                speak(winMsg);
                 
                 endGame(true);
                 
             } else if (userGuess < secretNumber) {
-                // 太低了
-                messageDisplay.textContent = "📉 太低了！请尝试更大的数字";
+                messageDisplay.textContent = char.tooLow;
                 messageDisplay.className = "";
-                statusMessage.textContent = `提示：${userGuess} 太小了，再大一点！`;
+                statusMessage.textContent = `提示：${userGuess} 小了`;
                 statusMessage.className = "status hint-low";
                 
-                guessHistory.push({ number: userGuess, result: "太低" });
+                guessHistory.push({ number: userGuess, result: char.tooLow });
                 updateHistory();
-                
-                // 语音提示
-                speak('太小了，请猜一个更大的数字');
+                speak(char.tooLow);
                 
             } else {
-                // 太高了
-                messageDisplay.textContent = "📈 太高了！请尝试更小的数字";
+                messageDisplay.textContent = char.tooHigh;
                 messageDisplay.className = "";
-                statusMessage.textContent = `提示：${userGuess} 太大了，再小一点！`;
+                statusMessage.textContent = `提示：${userGuess} 大了`;
                 statusMessage.className = "status hint-high";
                 
-                guessHistory.push({ number: userGuess, result: "太高" });
+                guessHistory.push({ number: userGuess, result: char.tooHigh });
                 updateHistory();
-                
-                // 语音提示
-                speak('太大了，请猜一个更小的数字');
+                speak(char.tooHigh);
             }
 
-            // 清空输入框，准备下一次输入
             guessInput.value = '';
             guessInput.focus();
         }
 
-        /**
-         * 结束游戏
-         */
         function endGame(isWin) {
             guessInput.disabled = true;
             submitButton.disabled = true;
@@ -461,25 +635,21 @@
 
         // --- 事件监听器 ---
 
-        // 提交按钮点击事件
         submitButton.addEventListener('click', checkGuess);
 
-        // 键盘 Enter 键点击事件
         guessInput.addEventListener('keypress', function(e) {
             if (e.key === 'Enter') {
                 checkGuess();
             }
         });
 
-        // 重置按钮点击事件
         resetButton.addEventListener('click', () => {
-            speak('好的，重新开始！');
+            const char = characters[currentChar];
+            speak(char.reset);
             setTimeout(initializeGame, 500);
         });
 
-        // 预加载语音
         window.speechSynthesis.getVoices();
-
 
         // --- 启动游戏 ---
         initializeGame();
